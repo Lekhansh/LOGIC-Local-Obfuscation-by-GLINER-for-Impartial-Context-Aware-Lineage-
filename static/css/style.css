@@ -1,0 +1,244 @@
+/* Custom styles for PII-Remover */
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border-radius: 8px;
+}
+
+.card-header {
+    background-color: #fff;
+    border-bottom: 2px solid #e9ecef;
+    font-weight: 600;
+}
+
+/* Entity highlighting styles */
+.entity {
+    padding: 2px 4px;
+    margin: 0 1px;
+    border-radius: 3px;
+    cursor: pointer;
+    display: inline-block;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.entity:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    z-index: 10;
+    position: relative;
+}
+
+/* Entity type colors - Distinctive and visually appealing */
+.entity-person {
+    background-color: #ffebee;
+    color: #c62828;
+    border-color: #e57373;
+    font-weight: 600;
+}
+
+.entity-address {
+    background-color: #e8f5e8;
+    color: #2e7d32;
+    border-color: #81c784;
+    font-weight: 600;
+}
+
+.entity-address-state {
+    background-color: #e0f2f1;
+    color: #00695c;
+    border-color: #4db6ac;
+    font-weight: 600;
+}
+
+.entity-address-country {
+    background-color: #e1f5fe;
+    color: #0277bd;
+    border-color: #4fc3f7;
+    font-weight: 600;
+}
+
+.entity-identification-number {
+    background-color: #fff3e0;
+    color: #ef6c00;
+    border-color: #ffb74d;
+    font-weight: 600;
+}
+
+.entity-dates {
+    background-color: #f3e5f5;
+    color: #7b1fa2;
+    border-color: #ba68c8;
+    font-weight: 600;
+}
+
+.entity-languages {
+    background-color: #fce4ec;
+    color: #c2185b;
+    border-color: #f06292;
+    font-weight: 600;
+}
+
+.entity-groups {
+    background-color: #e8eaf6;
+    color: #3f51b5;
+    border-color: #7986cb;
+    font-weight: 600;
+}
+
+.entity-company {
+    background-color: #fff8e1;
+    color: #f57f17;
+    border-color: #ffcc02;
+    font-weight: 600;
+}
+
+/* Default entity style for unknown types */
+.entity-default {
+    background-color: #f5f5f5;
+    color: #424242;
+    border-color: #bdbdbd;
+    font-weight: 600;
+}
+
+/* Color legend styling */
+.entity-legend {
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    background-color: #f8f9fa;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.entity-legend .entity {
+    pointer-events: none;
+    user-select: none;
+    font-size: 0.85em;
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.entity-legend .row {
+    margin: 0;
+}
+
+.entity-legend .col-md-3,
+.entity-legend .col-sm-4,
+.entity-legend .col-6 {
+    padding: 2px;
+}
+
+/* Text areas and content */
+#highlighted-text {
+    background-color: #fff;
+    border-radius: 6px;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+#final-text {
+    font-family: 'Courier New', monospace;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+}
+
+/* Loading states */
+.processing {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* Modal customizations */
+.modal-content {
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+    border-bottom: 2px solid #e9ecef;
+}
+
+.modal-footer {
+    border-top: 2px solid #e9ecef;
+}
+
+/* Form controls */
+.form-control:focus,
+.form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .container-fluid {
+        padding: 10px;
+    }
+
+    .card-body {
+        padding: 15px;
+    }
+
+    .entity {
+        margin: 1px 0;
+    }
+}
+
+/* Animation for feedback */
+@keyframes fadeInOut {
+    0% { opacity: 0; transform: translateY(-10px); }
+    50% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-10px); }
+}
+
+.fade-feedback {
+    animation: fadeInOut 2s ease-in-out;
+}
+
+/* Tooltip-like effect for entity types */
+.entity::after {
+    content: attr(data-label);
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.entity:hover::after {
+    opacity: 1;
+}
